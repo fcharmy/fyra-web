@@ -303,8 +303,8 @@
 
       <div class="cta-wrap">
         <button class="btn-primary" onclick="openApp()">在 Fyra 中領取</button>
-        <a class="btn-secondary" id="store-link" href="#" onclick="copyAndStore(event)">免費下載 — iOS</a>
-        <p class="note">在 Fyra 中開啟即可立即領取。還沒有？免費下載——你的代碼已複製到剪貼簿。</p>
+        <a class="btn-secondary" id="store-link" href="https://apps.apple.com/app/id6792294546" target="_blank" rel="noopener">免費下載 — iOS</a>
+        <p class="note">還沒有 Fyra？下載並登入後，回到此頁面，點選<strong>在 Fyra 中領取</strong>，無需輸入兌換碼。</p>
       </div>
     </div>
 
@@ -337,24 +337,13 @@
         .forEach(s => document.getElementById(s).classList.toggle('hidden', s !== id));
     }
 
-    function copyCode() {
-      navigator.clipboard.writeText(resolvedCode).catch(() => {});
-    }
-
-    function copyAndStore(e) {
-      e.preventDefault();
-      copyCode();
-      setTimeout(() => { window.location.href = APP_STORE_URL; }, 300);
-    }
-
     function openApp() {
       const deepLink = `cc.fyra.app://redeem?code=${encodeURIComponent(resolvedCode)}`;
       const start = Date.now();
       window.location.href = deepLink;
       setTimeout(() => {
         if (Date.now() - start < 2000 && !document.hidden) {
-          copyCode();
-          window.location.href = APP_STORE_URL;
+          window.location.href = document.getElementById('store-link').href;
         }
       }, 1500);
     }
@@ -375,8 +364,6 @@
 
     async function init() {
       if (!code) { show('state-nocode'); return; }
-
-      document.getElementById('store-link').href = APP_STORE_URL;
 
       try {
         const data = await checkCoupon(code);
