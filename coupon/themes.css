@@ -1,0 +1,10 @@
+.promo-hero.christmas {
+  background: radial-gradient(ellipse at top, #205f49, #06382f 65%, #052e28);
+  padding: 1rem 1.25rem 1.5rem;
+}
+.christmas::before { display: none; }
+.christmas > img { display: block; width: 100%; height: 108px; margin-bottom: .5rem; }
+.christmas .promo-badge { margin-bottom: .85rem; color: #ffe6a0; background: #ffffff0d; }
+.christmas h1 em { color: #ffdb88; }
+.christmas .hero-sub { color: #d3e7de; font-size: .83rem; max-width: 275px; margin: auto; }
+.christmas ~ .features { padding: 1.25rem 1.75rem 1.5rem; border-top: 1px solid var(--border); }
